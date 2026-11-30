@@ -1476,9 +1476,12 @@ hunspell does not ship dictionaries and there are no Homebrew packages for them.
     :custom
     (jinx-languages "en_AU")
     :config
-    ;; YAML files: spell-check comments only, not string values
-    (setf (alist-get 'yaml-mode jinx-exclude-faces) '(font-lock-string-face)
-          (alist-get 'yaml-ts-mode jinx-exclude-faces) '(font-lock-string-face))
+    (setf
+     (alist-get 'agent-shell-mode jinx-exclude-faces) '(agent-shell-markdown-blockquote)
+     ;; YAML files: spell-check comments only, not string values
+     (alist-get 'yaml-mode jinx-exclude-faces) '(font-lock-string-face)
+     (alist-get 'yaml-ts-mode jinx-exclude-faces) '(font-lock-string-face)
+     )
     ;; Chinese characters: Jinx uses Emacs syntax tables to identify words.
     ;; Because CJK characters have word syntax by default, Jinx treats them as
     ;; words and flags every character as misspelled. Since dictionary-based
