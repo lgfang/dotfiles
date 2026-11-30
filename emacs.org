@@ -1471,7 +1471,8 @@ hunspell does not ship dictionaries and there are no Homebrew packages for them.
 #+begin_src emacs-lisp
   (use-package jinx
     :delight
-    :hook (emacs-startup . global-jinx-mode)
+    :hook ((emacs-startup . global-jinx-mode)
+           (agent-shell-mode . jinx-mode))
     :bind (("M-$" . jinx-correct))
     :custom
     (jinx-languages "en_AU")
