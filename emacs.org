@@ -2326,7 +2326,8 @@ buffer file is my configuration file, tangle it. Otherwise, do nothing.
     ;; Refile targets: mark possible refile destinations (buckets) with the
     ;; tag "bucket". Excluded from tag inheritance so the tag appears only
     ;; on the headings where it is explicitly set.
-    (org-refile-targets '((org-agenda-files . (:tag . "bucket"))))
+    (org-refile-targets '((org-agenda-files . (:tag . "bucket"))
+                          (org-agenda-files . (:maxlevel . 2))))
     (org-refile-use-outline-path 'file)
     (org-outline-path-complete-in-steps nil)
 
