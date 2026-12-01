@@ -4,7 +4,7 @@
 
 #+TITLE: My Emacs Configurations
 #+AUTHOR: Fang Lungang
-#+DATE: 2026-11-26 +1100
+#+DATE: 2026-12-01 +1100
 #+DESCRIPTION: My Emacs configurations
 #+KEYWORDS: Emacs
 #+PROPERTY: header-args:emacs-lisp :lexical yes :tangle ~/.emacs.d/init.el :mkdirp yes
@@ -3425,11 +3425,11 @@ Prerequisites:
            ("C-x a w" . agent-shell-new-worktree-shell)
            ("C-x a r" . agent-shell-send-region-to)
            :map agent-shell-mode-map
-           ;; Use RET for newline, C-c RET to submit: not C-c C-c, because most AI
-           ;; agent CLI tools (opencode, claude, etc.) use C-c C-c to quit, so
-           ;; binding it here causes accidental quits due to muscle memory.
+           ;; RET newline, C-c RET submit. Not C-c C-c: getting used to submitting
+           ;; prompts with it here risks an accidental C-c C-c quitting an agent
+           ;; CLI (OpenCode, Claude etc.) where it quits.
            ("RET" . agent-shell-newline)
-           ("C-c RET" . shell-maker-submit))
+           ("C-c RET" . agent-shell-submit))
 
     :custom
     ;; Use static busy indicators so that under tmux the window is flagged active
