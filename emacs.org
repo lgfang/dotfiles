@@ -2323,8 +2323,12 @@ buffer file is my configuration file, tangle it. Otherwise, do nothing.
     (org-enforce-todo-dependencies t)     ; Block DONE until dependencies are done
     (org-agenda-dim-blocked-tasks 'invisible) ; Hide blocked tasks in agenda
 
-    ;; Refile targets: mark possible targets with the tag "headline"
-    (org-refile-targets '((org-agenda-files . (:tag . "headline"))))
+    ;; Refile targets: mark possible refile destinations (buckets) with the
+    ;; tag "bucket". Excluded from tag inheritance so the tag appears only
+    ;; on the headings where it is explicitly set.
+    (org-refile-targets '((org-agenda-files . (:tag . "bucket"))))
+    (org-refile-use-outline-path 'file)
+    (org-outline-path-complete-in-steps nil)
 
     ;; Logging
     (org-log-done 'time)
@@ -2339,7 +2343,7 @@ buffer file is my configuration file, tangle it. Otherwise, do nothing.
     (org-agenda-start-on-weekday nil)
     (org-deadline-warning-days 3)
     (org-agenda-skip-deadline-prewarning-if-scheduled t)
-    (org-tags-exclude-from-inheritance (list "project"))
+    (org-tags-exclude-from-inheritance (list "project" "bucket"))
 
     ;; Default notes file (overwritten by org-capture-templates)
     (org-default-notes-file "~/.income.org")
