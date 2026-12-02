@@ -4,7 +4,7 @@
 
 #+TITLE: My Emacs Configurations
 #+AUTHOR: Fang Lungang
-#+DATE: 2026-12-01 +1100
+#+DATE: 2026-12-02 +1100
 #+DESCRIPTION: My Emacs configurations
 #+KEYWORDS: Emacs
 #+PROPERTY: header-args:emacs-lisp :lexical yes :tangle ~/.emacs.d/init.el :mkdirp yes
@@ -140,7 +140,6 @@
 - [[#aillm][AI/LLM]]
   - [[#agent-shell][Agent Shell]]
   - [[#gptel][gptel]]
-  - [[#copilot][Copilot]]
 - [[#version-control][Version Control]]
   - [[#magit][magit]]
   - [[#git-gutter][git-gutter]]
@@ -3663,7 +3662,7 @@ simplified interactions.
 5. Ensure the cursor is in the rewritten region, press =RET= and then choose an
    action following the screen output.
 
-** Copilot
+** COMMENT Copilot
 
 This is a plugin for copilot code completion.
 
