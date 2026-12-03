@@ -2091,7 +2091,9 @@ work.
   (use-package org-agenda
     :ensure nil                           ; Feature, not package
     :bind (:map global-map ("C-x c a" . org-agenda))
-    :custom (org-agenda-use-time-grid nil)
+    :custom
+    (org-agenda-use-time-grid nil)
+    (org-agenda-tags-column 1)
   )
 #+end_src
 
