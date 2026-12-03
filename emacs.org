@@ -3604,7 +3604,7 @@ multiple ~agent-shell~ sessions, organised by project.
             (setq-default gptel-model 'gpt-5.6-sol))
         (progn
           (setq-default gptel-backend deepseek)
-          (setq-default gptel-model 'deepseek-v4-flash)
+          (setq-default gptel-model 'deepseek-flash)
           ))))
 #+end_src
 
