@@ -3457,7 +3457,7 @@ Prerequisites:
     ;; Claude
     (agent-shell-anthropic-default-model-id (my/anthropic-model-id-from-name "glm.*flash.*latest"))
 
-    ;; OpenAI
+    ;; Codex
     (agent-shell-openai-codex-environment
      (when my/work-machine-p
        (list (format
@@ -3541,6 +3541,10 @@ multiple ~agent-shell~ sessions, organised by project.
 
     :config
     (let (
+          ;; nil = keep gptel's stock prompt; "" = empty prompt; non-empty string
+          ;; = custom prompt.
+          (my-gptel-directive nil)
+
           (deepseek
            (gptel-make-deepseek "DeepSeek"
              :stream t
@@ -3597,6 +3601,10 @@ multiple ~agent-shell~ sessions, organised by project.
               :endpoint "/openai/v1/responses"
               :models '(gpt-5.6-sol gpt-5.6-luna gpt-5.6-terra gpt-5.4)
               :key (my/gptel-get-key "grove" "code-gen-api"))))
+
+      (when (stringp my-gptel-directive)
+          (setf (alist-get 'default gptel-directives) my-gptel-directive)
+          (setq gptel-system-prompt my-gptel-directive))
 
       (if my/work-machine-p
           (progn
