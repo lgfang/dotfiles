@@ -95,10 +95,6 @@
       org-export-allow-bind-keywords t  ; I like "#+BIND:var value"
       )
 
-;; tkt -> ticket
-(add-to-list 'auto-mode-alist
-             '("\\.\\(blog\\|org\\|lgf\\|tkt\\|gtd\\)$" . org-mode))
-
 (add-hook 'org-mode-hook
           (lambda()
             (imenu-add-menubar-index)
