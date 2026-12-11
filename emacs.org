@@ -3376,9 +3376,9 @@ Prerequisites:
       "History of directories chosen by `my/agent-shell'.")
 
     (defun my/agent-shell (&optional arg)
-      "A wrapper of `agent-shell' and `agent-shell-new-shell'.
-  Without prefix, run `agent-shell'. With prefix ARG (C-u), select a
-  directory and run `agent-shell-new-shell' there. Offers the
+      "A wrapper of `agent-shell'. Without prefix, run `agent-shell'. With
+  prefix ARG (C-u), select a directory and open its project's agent shell
+  without carrying over the current buffer's context. Offers the
   sub-directories of ~/source and the current directory, but also allows
   entering any path with directory-name autocompletion."
       (interactive "P")
@@ -3394,8 +3394,13 @@ Prerequisites:
                  (completion-table-merge dirs #'completion-file-name-table)
                  #'file-directory-p
                  nil nil 'my/agent-shell-dir-history))
-               (default-directory (expand-file-name chosen-dir)))
-          (agent-shell-new-shell))))
+               (directory (file-name-as-directory (expand-file-name chosen-dir))))
+          ;; Leave the original shell's directory intact during project lookup.
+          (with-temp-buffer
+            ;; Even an empty buffer can yield an empty string as line context.
+            (setq-local default-directory directory
+                        agent-shell-context-sources nil)
+            (agent-shell)))))
 
     (defun my/agent-shell--model-version (model)
       "Return MODEL's numeric version as a list, or nil if unversioned."
