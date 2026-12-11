@@ -3396,11 +3396,10 @@ Prerequisites:
       "History of directories chosen by `my/agent-shell'.")
 
     (defun my/agent-shell (&optional arg)
-      "A wrapper of `agent-shell' and `agent-shell-new-shell'.
-  Without prefix, run `agent-shell'. With prefix ARG (C-u), select a
-  directory and run `agent-shell-new-shell' there. Offers the
-  sub-directories of ~/source and the current directory, but also allows
-  entering any path with directory-name autocompletion."
+      "A wrapper of `agent-shell'. Without prefix, run `agent-shell'. With
+  prefix ARG (C-u), select a directory and run `agent-shell' there. Offers
+  the sub-directories of ~/source and the current directory, but also
+  allows entering any path with directory-name autocompletion."
       (interactive "P")
       (if (not arg)
           (agent-shell)
@@ -3415,7 +3414,7 @@ Prerequisites:
                  #'file-directory-p
                  nil nil 'my/agent-shell-dir-history))
                (default-directory (expand-file-name chosen-dir)))
-          (agent-shell-new-shell))))
+          (agent-shell))))
 
     (defun my/anthropic-model-id-from-name (name)
       "Return a function that resolves model NAME to the latest model ID."
