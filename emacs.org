@@ -56,6 +56,7 @@
 - [[#basic-editing][Basic editing]]
   - [[#fill][Fill]]
   - [[#whitespace][Whitespace]]
+  - [[#abbrev][Abbrev]]
   - [[#yasnippet][Yasnippet]]
   - [[#find-and-replace-in-multiple-files][Find and replace in multiple files]]
   - [[#automatic-parenthesis-pairing][Automatic parenthesis pairing]]
@@ -1298,6 +1299,22 @@ smaller screens. Hence, we keep the fill column to 80.
     (require-final-newline t)
     :hook
     ((before-save . whitespace-cleanup)))
+#+end_src
+
+** Abbrev
+
+Expand abbreviations into words or phrases: type a defined abbreviation (for
+example, "mdb") followed by a word separator and it is automatically replaced by
+the expansion ("MongoDB"). It can also be used to automatically fix typos or
+capitalisation, for example "emacs" to "Emacs".
+
+#+begin_src emacs-lisp
+  (use-package abbrev
+    :ensure nil                           ; Built-in
+    :delight
+    :custom
+    (save-abbrevs 'silently)
+    :hook ((prog-mode text-mode agent-shell-mode) . abbrev-mode))
 #+end_src
 
 ** Yasnippet
