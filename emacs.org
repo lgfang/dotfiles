@@ -3508,6 +3508,7 @@ multiple ~agent-shell~ sessions, organised by project.
     :defines gptel-mode-map
     :commands (gptel-make-gh-copilot gptel-make-deepseek gptel-make-openai auth-source-search)
     :bind (("<f7>" . (lambda () (interactive) (switch-to-buffer (gptel "*gptel chat*"))))
+           ("S-<f7>" . my/gptel-ask-region)
            :map gptel-mode-map
            ;; C-c RET jumps to buffer end first, so all text is included in the prompt.
            ("C-c RET" . (lambda () (interactive) (goto-char (point-max)) (gptel-send))))
@@ -3521,6 +3522,14 @@ multiple ~agent-shell~ sessions, organised by project.
     (gptel-include-reasoning nil)
 
     :preface
+    (defun my/gptel-ask-region ()
+      "Ask about the active region in *gptel chat*."
+      (interactive)
+      (unless (use-region-p)
+        (user-error "Select some text first"))
+      (require 'gptel-transient)
+      (gptel--suffix-send '("m" "g*gptel chat*")))
+
     (defun my/gptel-get-key (host login)
       "Return a lambda that fetches the API key for HOST and LOGIN from auth-source.
 
