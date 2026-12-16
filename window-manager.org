@@ -4,7 +4,7 @@
 
 #+TITLE: My Window Manager Related Configurations
 #+AUTHOR: Fang Lungang
-#+DATE: 2026-10-02 +1000
+#+DATE: 2026-12-16 +1100
 #+DESCRIPTION: My window manager related configurations
 #+KEYWORDS: window manager, hotkey, tiling, yabai, skhd
 
@@ -268,7 +268,7 @@ I prefer AeroSpace over Yabai for the following reasons:
 
 *** General settings
 
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   start-at-login = true
   enable-normalization-flatten-containers = true
   enable-normalization-opposite-orientation-for-nested-containers = true
@@ -289,7 +289,7 @@ I prefer AeroSpace over Yabai for the following reasons:
 
 *** Floating windows
 
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [[on-window-detected]]
   if.app-id = 'com.apple.systemsettings'
   run = 'layout floating'
@@ -299,35 +299,52 @@ I prefer AeroSpace over Yabai for the following reasons:
   run = 'layout floating'
 #+end_src
 
+*** Shared binding snippets
+
+These are spliced into every binding mode via noweb, so chords and quit
+keys are defined exactly once. In AeroSpace only the current mode's
+bindings are active, so the mode-entry chords must be present in every
+mode to allow switching modes directly (e.g. "<capslock>-w h" followed
+by "<capslock>-j j").
+
+#+begin_src toml :tangle no :noweb-ref mode-chords
+cmd-ctrl-alt-shift-f = 'mode focus'
+cmd-ctrl-alt-shift-m = 'mode move'
+cmd-ctrl-alt-shift-r = 'mode resize'
+cmd-ctrl-alt-shift-a = 'mode accordion'
+cmd-ctrl-alt-shift-j = 'mode jump'
+cmd-ctrl-alt-shift-s = 'mode summon'
+cmd-ctrl-alt-shift-w = 'mode workspace'
+#+end_src
+
+#+begin_src toml :tangle no :noweb-ref quit-keys
+esc = 'mode main'
+ctrl-g = 'mode main'
+#+end_src
+
 *** Main mode
 
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.main.binding]
-  cmd-ctrl-alt-shift-f = 'mode focus'
-  cmd-ctrl-alt-shift-m = 'mode move'
-  cmd-ctrl-alt-shift-r = 'mode resize'
-  cmd-ctrl-alt-shift-a = 'mode accordion'
-  cmd-ctrl-alt-shift-j = 'mode jump'
-  cmd-ctrl-alt-shift-s = 'mode summon'
-  cmd-ctrl-alt-shift-w = 'mode workspace'
+  <<mode-chords>>
 #+end_src
 
 *** Focus mode
 
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.focus.binding]
   h = 'focus --boundaries all-monitors-outer-frame left'
   j = 'focus --boundaries all-monitors-outer-frame down'
   k = 'focus --boundaries all-monitors-outer-frame up'
   l = 'focus --boundaries all-monitors-outer-frame right'
   p = 'focus-back-and-forth'
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 #+end_src
 
 *** Window manipulation modes
 
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.move.binding]
   h = ['exec-and-forget ~/.config/aerospace/aerospace-swap-windows.sh left']
   j = ['exec-and-forget ~/.config/aerospace/aerospace-swap-windows.sh down']
@@ -350,8 +367,8 @@ I prefer AeroSpace over Yabai for the following reasons:
   shift-j = ['join-with down', 'mode main']
   shift-k = ['join-with up', 'mode main']
   shift-l = ['join-with right', 'mode main']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 
   [mode.move-other-windows.binding]
   0 = ['exec-and-forget ~/.config/aerospace/aerospace-move-other-windows.sh 0', 'mode main']
@@ -364,8 +381,8 @@ I prefer AeroSpace over Yabai for the following reasons:
   7 = ['exec-and-forget ~/.config/aerospace/aerospace-move-other-windows.sh 7', 'mode main']
   8 = ['exec-and-forget ~/.config/aerospace/aerospace-move-other-windows.sh 8', 'mode main']
   9 = ['exec-and-forget ~/.config/aerospace/aerospace-move-other-windows.sh 9', 'mode main']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 
   [mode.resize.binding]
   h = 'resize width -25'
@@ -374,8 +391,8 @@ I prefer AeroSpace over Yabai for the following reasons:
   l = 'resize width +25'
   f = ['fullscreen', 'mode main']
   space = ['balance-sizes', 'mode main']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 
   [mode.accordion.binding]
   h = ['join-with left', 'layout accordion horizontal', 'mode main']
@@ -385,13 +402,13 @@ I prefer AeroSpace over Yabai for the following reasons:
   u = ['layout tiles', 'mode main']
   p = ['focus left', 'focus up']
   n = ['focus right', 'focus down']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 
 #+end_src
 
 *** Application modes
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.jump.binding]
   j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump WezTerm local sh -c "wezterm cli spawn --new-window || open -a WezTerm"', 'mode main']
   shift-j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump WezTerm ws sh -c "wezterm cli spawn --new-window -- ssh ws || open -na WezTerm --args start -- ssh ws"', 'mode main']
@@ -399,8 +416,8 @@ I prefer AeroSpace over Yabai for the following reasons:
   l = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump Slack', 'mode main']
   i = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump Emacs', 'mode main']
   o = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump Safari', 'mode main']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 
   [mode.summon.binding]
   j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon WezTerm local sh -c "wezterm cli spawn --new-window || open -a WezTerm"', 'mode main']
@@ -409,12 +426,12 @@ I prefer AeroSpace over Yabai for the following reasons:
   l = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon Slack', 'mode main']
   i = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon Emacs', 'mode main']
   o = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon Safari', 'mode main']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 #+end_src
 
 *** Workspace mode
-#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes
+#+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.workspace.binding]
   0 = ['summon-workspace 0', 'mode main']
   1 = ['summon-workspace 1', 'mode main']
@@ -436,8 +453,8 @@ I prefer AeroSpace over Yabai for the following reasons:
   shift-j = ['exec-and-forget ~/.config/aerospace/aerospace-move-workspace.sh down']
   shift-k = ['exec-and-forget ~/.config/aerospace/aerospace-move-workspace.sh up']
   shift-l = ['exec-and-forget ~/.config/aerospace/aerospace-move-workspace.sh right']
-  esc = 'mode main'
-  ctrl-g = 'mode main'
+  <<mode-chords>>
+  <<quit-keys>>
 #+end_src
 
 ** Script to swap windows cross monitor boundaries
