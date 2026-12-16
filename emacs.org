@@ -3454,6 +3454,9 @@ Prerequisites:
            ("C-c RET" . agent-shell-submit))
 
     :custom
+    ;; Restore the pre-1.0 naming: "Claude Agent @ dotfiles"
+    (agent-shell-buffer-name-format 'default)
+
     ;; Use static busy indicators so that under tmux the window is flagged active
     ;; only on real outputs.
     (agent-shell-busy-indicator-frames '("⏳Thinking...")) ; header/mode-line
