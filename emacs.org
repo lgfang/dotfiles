@@ -3433,15 +3433,38 @@ Prerequisites:
                (default-directory (expand-file-name chosen-dir)))
           (agent-shell))))
 
-    (defun my/anthropic-model-id-from-name (name)
-      "Return a function that resolves model NAME to the latest model ID."
+    (defun my/agent-shell--model-version (model)
+      "Return MODEL's numeric version as a list, or nil if unversioned."
+      (let ((name (or (map-elt model :name) "")))
+        (when (string-match "[0-9]+\\(?:\\.[0-9]+\\)*" name)
+          (version-to-list (match-string 0 name)))))
+
+    (defun my/agent-shell--model-newer-p (a b)
+      "Return non-nil when model A is newer than model B."
+      (let ((a-version (my/agent-shell--model-version a))
+            (b-version (my/agent-shell--model-version b))
+            (a-id (map-elt a :model-id))
+            (b-id (map-elt b :model-id)))
+        (cond
+         ((and a-version b-version)
+          (or (version-list-< b-version a-version)
+              (and (equal a-version b-version)
+                   (string-greaterp a-id b-id))))
+         (a-version t)
+         (b-version nil)
+         (t (string-greaterp a-id b-id)))))
+
+    (defun my/llm-model-id-from-name (name)
+      "Return a function resolving NAME to the latest agent-shell model ID.
+NAME is a case-insensitive regexp matched against model display names."
       (lambda ()
-        (car (sort (seq-keep (lambda (model)
-                               (when (string-match-p (downcase name)
-                                                     (downcase (or (map-elt model :name) "")))
-                                 (map-elt model :model-id)))
-                             (agent-shell--get-available-models agent-shell--state))
-                   #'string-greaterp))))
+        (map-elt
+         (car (sort (seq-filter (lambda (model)
+                                  (string-match-p (downcase name)
+                                                  (downcase (or (map-elt model :name) ""))))
+                                (agent-shell--get-available-models agent-shell--state))
+                    #'my/agent-shell--model-newer-p))
+         :model-id)))
 
     :bind (("C-x a a" . my/agent-shell)
            ("C-x a w" . agent-shell-new-worktree-shell)
@@ -3474,7 +3497,7 @@ Prerequisites:
      (cons 'preselect (if my/work-machine-p 'claude-code 'opencode)))
 
     ;; Claude
-    (agent-shell-anthropic-default-model-id (my/anthropic-model-id-from-name "kimi.*pro"))
+    (agent-shell-anthropic-default-model-id (my/llm-model-id-from-name "kimi.*pro"))
 
     ;; Codex
     (agent-shell-openai-codex-environment
