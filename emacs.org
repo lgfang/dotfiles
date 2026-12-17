@@ -3456,7 +3456,7 @@ Prerequisites:
 
     (defun my/llm-model-id-from-name (name)
       "Return a function resolving NAME to the latest agent-shell model ID.
-NAME is a case-insensitive regexp matched against model display names."
+  NAME is a case-insensitive regexp matched against model display names."
       (lambda ()
         (map-elt
          (car (sort (seq-filter (lambda (model)
@@ -3644,14 +3644,12 @@ multiple ~agent-shell~ sessions, organised by project.
                                     (if my/work-station-p "workstation" "laptop"))))
 
           (grove
-            ;; GPT-5.5+/GPT-5.6/GPT-6/Codex are only served via the OpenAI
-            ;; Responses API, so this uses gptel's Responses backend.
-            (gptel-make-openai-responses "Grove"
-              :stream t
-              :host "ai-gateway.corp.mongodb.com"
-              :endpoint "/openai/v1/responses"
-              :models '(gpt-5.6-sol gpt-5.6-luna gpt-5.6-terra gpt-5.4)
-              :key (my/gptel-get-key "grove" "code-gen-api"))))
+           (gptel-make-openai-responses "Grove"
+             :stream t
+             :host "ai-gateway.corp.mongodb.com"
+             :endpoint "/openai/v1/responses"
+             :models '(gpt-6.2-sol)
+             :key (my/gptel-get-key "grove" "code-gen-api"))))
 
       (when (stringp my-gptel-directive)
           (setf (alist-get 'default gptel-directives) my-gptel-directive)
@@ -3660,7 +3658,7 @@ multiple ~agent-shell~ sessions, organised by project.
       (if my/work-machine-p
           (progn
             (setq-default gptel-backend grove)
-            (setq-default gptel-model 'gpt-5.6-sol))
+            (setq-default gptel-model 'gpt-6.2-sol))
         (progn
           (setq-default gptel-backend deepseek)
           (setq-default gptel-model 'deepseek-flash)
