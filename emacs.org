@@ -3474,7 +3474,7 @@ Prerequisites:
      (cons 'preselect (if my/work-machine-p 'claude-code 'opencode)))
 
     ;; Claude
-    (agent-shell-anthropic-default-model-id (my/anthropic-model-id-from-name "glm.*flash.*latest"))
+    (agent-shell-anthropic-default-model-id (my/anthropic-model-id-from-name "kimi.*pro"))
 
     ;; Codex
     (agent-shell-openai-codex-environment
@@ -3494,7 +3494,7 @@ Prerequisites:
     (agent-shell-opencode-default-model-id
      ;; choose model based on work/personal laptop
      (if my/work-machine-p
-         "ai-gateway-misc/fw-glm-5.3-flash"
+         "ai-gateway-openai/gpt-6.2-sol"
        "deepseek/deepseek-flash"))
     )
 #+end_src
