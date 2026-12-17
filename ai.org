@@ -415,6 +415,7 @@ this rule.
   "Bash(ls:*)",
   "Bash(awk:*)",
   "Bash(sed:*)",
+  "Bash(nl:*)",
 #+end_src
 
 *** Git
@@ -767,6 +768,7 @@ order into the rules file.
   prefix_rule(pattern = ["ls"], decision = "allow")
   prefix_rule(pattern = ["awk"], decision = "allow")
   prefix_rule(pattern = ["sed"], decision = "allow")
+  prefix_rule(pattern = ["nl"], decision = "allow")
 #+end_src
 
 *** Git
@@ -1117,6 +1119,7 @@ and keeps the JSON comma structure of the blocks uniform.
   { "action": "shell", "resource": "ls *", "effect": "allow" },
   { "action": "shell", "resource": "awk *", "effect": "allow" },
   { "action": "shell", "resource": "sed *", "effect": "allow" },
+  { "action": "shell", "resource": "nl *", "effect": "allow" },
   { "action": "shell", "resource": "cut *", "effect": "allow" },
   { "action": "shell", "resource": "uniq *", "effect": "allow" },
 #+end_src
