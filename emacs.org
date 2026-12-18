@@ -2563,8 +2563,8 @@ built-in org:
 - Olivetti: centres the text.
 - Focus mode: highlights the current bullet.
 
-For less distraction, turn off breadcrumb mode and hide the tmux status bar.
-
+Hide the tmux status bar and ~org-tree-slide-header~ to reduce clutter; use the
+breadcrumb mode to show where we are.
 #+begin_src emacs-lisp
   (use-package olivetti)
 
@@ -2584,7 +2584,9 @@ For less distraction, turn off breadcrumb mode and hide the tmux status bar.
     (:map org-tree-slide-mode-map
           ("<next>"  . org-tree-slide-move-next-tree)      ; PageDown (Fn+↓)
           ("<prior>" . org-tree-slide-move-previous-tree)) ; PageUp (Fn+↑)
-  )
+    :custom
+    (org-tree-slide-header nil)
+    )
 #+end_src
 
 Font size hotkeys (per my configuration):
