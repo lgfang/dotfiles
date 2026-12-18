@@ -410,8 +410,8 @@ ctrl-g = 'mode main'
 *** Application modes
 #+begin_src toml :tangle ~/.config/aerospace/aerospace.toml :mkdirp yes :noweb yes
   [mode.jump.binding]
+  h = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump WezTerm ws sh -c "wezterm cli spawn --new-window -- ssh ws || open -na WezTerm --args start -- ssh ws"', 'mode main']
   j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump WezTerm local sh -c "wezterm cli spawn --new-window || open -a WezTerm"', 'mode main']
-  shift-j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump WezTerm ws sh -c "wezterm cli spawn --new-window -- ssh ws || open -na WezTerm --args start -- ssh ws"', 'mode main']
   k = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump "Google Chrome"', 'mode main']
   l = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump Slack', 'mode main']
   i = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh jump Emacs', 'mode main']
@@ -420,8 +420,8 @@ ctrl-g = 'mode main'
   <<quit-keys>>
 
   [mode.summon.binding]
+  h = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon WezTerm ws sh -c "wezterm cli spawn --new-window -- ssh ws || open -na WezTerm --args start -- ssh ws"', 'mode main']
   j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon WezTerm local sh -c "wezterm cli spawn --new-window || open -a WezTerm"', 'mode main']
-  shift-j = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon WezTerm ws sh -c "wezterm cli spawn --new-window -- ssh ws || open -na WezTerm --args start -- ssh ws"', 'mode main']
   k = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon "Google Chrome"', 'mode main']
   l = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon Slack', 'mode main']
   i = ['exec-and-forget ~/.config/aerospace/aerospace-app.sh summon Emacs', 'mode main']
