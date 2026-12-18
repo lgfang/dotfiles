@@ -4,7 +4,7 @@
 
 #+TITLE: My Emacs Configurations
 #+AUTHOR: Fang Lungang
-#+DATE: 2026-12-02 +1100
+#+DATE: 2026-12-18 +1100
 #+DESCRIPTION: My Emacs configurations
 #+KEYWORDS: Emacs
 #+PROPERTY: header-args:emacs-lisp :lexical yes :tangle ~/.emacs.d/init.el :mkdirp yes
@@ -3009,7 +3009,7 @@ This is useful when you need to explain how to spell something over phone calls.
   (use-package time                       ; built-in package
     ;; use `M-x world-clock' to display
     :custom
-    (world-clock-time-format "%R %a %b\t%d %Z\t%z")
+    (world-clock-time-format "%R %a  %b %d  %z %Z")
     (world-clock-list '(("UTC" "UTC")
                         ("Australia/Sydney" "Sydney")
                         ("America/New_York" "New York")
