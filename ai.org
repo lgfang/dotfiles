@@ -3,7 +3,7 @@
 
 #+TITLE: My AI/LLM Configurations
 #+AUTHOR: Fang Lungang
-#+DATE: 2026-11-11 +1100
+#+DATE: 2026-12-21 +1100
 #+DESCRIPTION: My AI/LLM related configurations
 #+KEYWORDS: AI LLM Claude
 
@@ -201,111 +201,15 @@ works) avoids it. Note that this also disables background Bash commands.
 
 ** MCP servers
 
-*** MongoDB: DevProd MCP Gateway
-
-The DevProd MCP Gateway includes Evergreen, Jira, Confluence, Build
-Baron, Git, and other MongoDB internal tool backends behind a single
-remote HTTP connection with server-side Okta auth.
-
-Prerequisites: VPN connectivity and membership in the
-=devprod-mcp-gateway-users= Okta group (auto-approves at
-https://mana.corp.mongodb.com/resources/69fe4547e18f657969c52a9f).
-
-#+begin_src bash :tangle no
-  claude mcp add --scope user --transport http mdb-devprod https://devprod-mcp-gateway.corp.mongodb.com/mcp
-#+end_src
-
-**** Permissions
-
-The gateway prefixes Evergreen tools with =evg_= (e.g.
-=evg_list_user_recent_patches=). Tool names differ from the standalone
-MCP; verify with =claude mcp list= after connecting. To limit the tool
-surface, connect to a subset URL (e.g. =/mcp/evg= for Evergreen only).
-
-#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
-  "mcp__mdb-devprod__bb_get_bf",
-  "mcp__mdb-devprod__bb_get_bfg",
-  "mcp__mdb-devprod__bb_get_bfg_by_task",
-  "mcp__mdb-devprod__bb_get_bfg_raw",
-  "mcp__mdb-devprod__bb_debug_bfg",
-  "mcp__mdb-devprod__bb_search_bfgs",
-  "mcp__mdb-devprod__docs_get_page",
-  "mcp__mdb-devprod__docs_list_pages",
-  "mcp__mdb-devprod__docs_read_file",
-  "mcp__mdb-devprod__docs_search",
-  "mcp__mdb-devprod__git_blame",
-  "mcp__mdb-devprod__git_log",
-  "mcp__mdb-devprod__git_search",
-  "mcp__mdb-devprod__git_show",
-  "mcp__mdb-devprod__jira_get_fields",
-  "mcp__mdb-devprod__jira_get_issue",
-  "mcp__mdb-devprod__jira_get_issue_comments",
-  "mcp__mdb-devprod__jira_get_issue_transitions",
-  "mcp__mdb-devprod__jira_list_projects",
-  "mcp__mdb-devprod__jira_search_issues",
-  "mcp__mdb-devprod__evg_debug_task",
-  "mcp__mdb-devprod__evg_download_task_artifacts",
-  "mcp__mdb-devprod__evg_get_inferred_project_ids",
-  "mcp__mdb-devprod__evg_get_patch_failed_jobs",
-  "mcp__mdb-devprod__evg_get_raw_task_logs",
-  "mcp__mdb-devprod__evg_get_task",
-  "mcp__mdb-devprod__evg_get_task_annotations",
-  "mcp__mdb-devprod__evg_get_task_history",
-  "mcp__mdb-devprod__evg_get_task_log_summary",
-  "mcp__mdb-devprod__evg_get_task_raw",
-  "mcp__mdb-devprod__evg_get_task_reliability",
-  "mcp__mdb-devprod__evg_get_test_results_detailed",
-  "mcp__mdb-devprod__evg_get_test_results_summary",
-  "mcp__mdb-devprod__evg_get_version",
-  "mcp__mdb-devprod__evg_list_names",
-  "mcp__mdb-devprod__evg_list_project_versions",
-  "mcp__mdb-devprod__evg_list_user_recent_patches",
-#+end_src
-
-#+begin_src json-ts :tangle no :noweb-ref claude-ask
-  "mcp__mdb-devprod__jira_create_issue",
-#+end_src
-
-*** MongoDB: Glean
-
-#+begin_src bash :tangle no
-  # MongoDB's Glean MCP server for searching and chatting over internal company documents and knowledge.
-  claude mcp add mdb-glean --scope user --transport http https://mongodb-be.glean.com/mcp/default
-#+end_src
-
-**** Permissions
-
-#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
-  "mcp__mdb-glean__search",
-  "mcp__mdb-glean__read_document",
-  "mcp__mdb-glean__chat",
-  "mcp__mdb-glean__Brave_Actions_web_search",
-  "mcp__mdb-glean__memory_schema",
-  "mcp__mdb-glean__memory",
-  "mcp__mdb-glean__code_search",
-#+end_src
-
-*** Claude.ai connectors
-
-In a Claude CLI session, type in ~/mcp~, then select and authenticate the
-following MCP/connectors:
+Now, most MCP servers are installed as Claude.ai connectors, which is more
+convenient than the old local MCP installation method. In a Claude CLI session,
+type in ~/mcp~, then select and authenticate the MCP/connectors desired, such as:
 - Claude.ai gmail
 - Claude.ai google calendar
 - Claude.ai slack
 - Claude.ai zoom
-
-**** Permissions
-
-#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
-  "mcp__claude_ai_Slack__slack_read_channel",
-  "mcp__claude_ai_Slack__slack_read_thread",
-  "mcp__claude_ai_Slack__slack_search_public",
-  "mcp__claude_ai_Slack__slack_search_public_and_private",
-  "mcp__claude_ai_Slack__slack_search_channels",
-  "mcp__claude_ai_Slack__slack_search_users",
-  "mcp__claude_ai_Google_Drive__read_file_content",
-  "mcp__claude_ai_Google_Docs__read_doc",
-#+end_src
+- Claude.ai DevProd MCP Gateway
+- Claude.ai Glean (via MCP)
 
 ** Global permissions
 
@@ -353,6 +257,68 @@ auto-approve arbitrary execution.
   "Bash(evergreen patch:*)",
 #+end_src
 
+**** DevProd MCP Gateway (claude.ai connector)
+
+Read-only allow list; issue creation stays in =ask=. The gateway
+prefixes Evergreen tools with =evg_=; to limit the tool surface,
+connect to a subset URL (e.g. =/mcp/evg= for Evergreen only).
+
+#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_get_bf",
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_get_bfg",
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_get_bfg_by_task",
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_get_bfg_raw",
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_debug_bfg",
+  "mcp__claude_ai_DevProd_MCP_Gateway__bb_search_bfgs",
+  "mcp__claude_ai_DevProd_MCP_Gateway__docs_get_page",
+  "mcp__claude_ai_DevProd_MCP_Gateway__docs_list_pages",
+  "mcp__claude_ai_DevProd_MCP_Gateway__docs_read_file",
+  "mcp__claude_ai_DevProd_MCP_Gateway__docs_search",
+  "mcp__claude_ai_DevProd_MCP_Gateway__git_blame",
+  "mcp__claude_ai_DevProd_MCP_Gateway__git_log",
+  "mcp__claude_ai_DevProd_MCP_Gateway__git_search",
+  "mcp__claude_ai_DevProd_MCP_Gateway__git_show",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_get_fields",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_get_issue",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_get_issue_comments",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_get_issue_transitions",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_list_projects",
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_search_issues",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_debug_task",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_download_task_artifacts",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_inferred_project_ids",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_patch_failed_jobs",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_raw_task_logs",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task_annotations",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task_history",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task_log_summary",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task_raw",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_task_reliability",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_test_results_detailed",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_test_results_summary",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_get_version",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_list_names",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_list_project_versions",
+  "mcp__claude_ai_DevProd_MCP_Gateway__evg_list_user_recent_patches",
+#+end_src
+
+#+begin_src json-ts :tangle no :noweb-ref claude-ask
+  "mcp__claude_ai_DevProd_MCP_Gateway__jira_create_issue",
+#+end_src
+
+**** Glean (claude.ai connector)
+
+#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
+  "mcp__claude_ai_Glean_via_MCP__search",
+  "mcp__claude_ai_Glean_via_MCP__read_document",
+  "mcp__claude_ai_Glean_via_MCP__chat",
+  "mcp__claude_ai_Glean_via_MCP__Brave_Actions_web_search",
+  "mcp__claude_ai_Glean_via_MCP__memory_schema",
+  "mcp__claude_ai_Glean_via_MCP__memory",
+  "mcp__claude_ai_Glean_via_MCP__code_search",
+#+end_src
+
 *** Aws cli
 
 #+begin_src json-ts :tangle no :noweb-ref claude-allow
@@ -363,27 +329,6 @@ auto-approve arbitrary execution.
 
 NOTE: company rules defined in =~/.claude/remote-settings.json= may override
 this rule.
-
-*** kubectl
-
-#+begin_src json-ts :tangle no :noweb-ref claude-allow
-  "Bash(kubectl get:*)",
-  "Bash(kubectl logs:*)",
-  "Bash(kubectl describe:*)",
-  "Bash(kubectl top:*)",
-  "Bash(kubectl explain:*)",
-  "Bash(kubectl api-resources:*)",
-  "Bash(kubectl version:*)",
-  "Bash(kubectl events:*)",
-  "Bash(kubectl config view:*)",
-  "Bash(kubectl config current-context:*)",
-  "Bash(kubectl config get-contexts:*)",
-  "Bash(kubectl auth can-i:*)",
-#+end_src
-
-#+begin_src json-ts :tangle no :noweb-ref claude-ask
-  "Bash(kubectl config use-context:*)",
-#+end_src
 
 *** File read & edit
 
@@ -447,6 +392,13 @@ this rule.
   "Bash(gh pr create:*)",
 #+end_src
 
+*** Google (claude.ai connector)
+
+#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
+  "mcp__claude_ai_Google_Drive__read_file_content",
+  "mcp__claude_ai_Google_Docs__read_doc",
+#+end_src
+
 *** Jira cli
 
 #+begin_src json-ts :tangle no :noweb-ref claude-allow
@@ -466,11 +418,55 @@ this rule.
   "Bash(jira issue move:*)",
 #+end_src
 
+*** Kubernetes
+
+#+begin_src json-ts :tangle no :noweb-ref claude-allow
+  "Bash(kubectl get:*)",
+  "Bash(kubectl logs:*)",
+  "Bash(kubectl describe:*)",
+  "Bash(kubectl top:*)",
+  "Bash(kubectl explain:*)",
+  "Bash(kubectl api-resources:*)",
+  "Bash(kubectl version:*)",
+  "Bash(kubectl events:*)",
+  "Bash(kubectl config view:*)",
+  "Bash(kubectl config current-context:*)",
+  "Bash(kubectl config get-contexts:*)",
+  "Bash(kubectl auth can-i:*)",
+#+end_src
+
+#+begin_src json-ts :tangle no :noweb-ref claude-ask
+  "Bash(kubectl config use-context:*)",
+#+end_src
+
 *** Operating System probe
 
 #+begin_src json-ts :tangle no :noweb-ref claude-allow
   "Bash(command -v:*)",
   "Bash(which:*)",
+#+end_src
+
+*** Sandbox
+#+begin_src json-ts :tangle no :noweb yes :noweb-ref claude-sandbox
+    "sandbox": {
+      "filesystem": {
+        "allowWrite": [
+          "/tmp/agent-scratch/**",
+          "/private/tmp/agent-scratch/**"
+        ]
+      }
+    }
+#+end_src
+
+*** Slack (claude.ai connector)
+
+#+begin_src json-ts :tangle no :noweb-ref claude-perm-mcp
+  "mcp__claude_ai_Slack__slack_read_channel",
+  "mcp__claude_ai_Slack__slack_read_thread",
+  "mcp__claude_ai_Slack__slack_search_public",
+  "mcp__claude_ai_Slack__slack_search_public_and_private",
+  "mcp__claude_ai_Slack__slack_search_channels",
+  "mcp__claude_ai_Slack__slack_search_users",
 #+end_src
 
 *** Terraform
@@ -486,18 +482,6 @@ this rule.
   "WebSearch",
   "WebFetch(domain:claude.com)",
   "Bash(curl:*)",
-#+end_src
-
-*** Sandbox
-#+begin_src json-ts :tangle no :noweb yes :noweb-ref claude-sandbox
-    "sandbox": {
-      "filesystem": {
-        "allowWrite": [
-          "/tmp/agent-scratch/**",
-          "/private/tmp/agent-scratch/**"
-        ]
-      }
-    }
 #+end_src
 
 ** COMMENT Use AWS Bedrock Models
@@ -1162,7 +1146,7 @@ and keeps the JSON comma structure of the blocks uniform.
   { "action": "shell", "resource": "jira issue move *", "effect": "ask" },
 #+end_src
 
-*** kubectl
+*** Kubernetes
 
 #+begin_src json-ts :tangle no :noweb-ref opencode-perm-shell
   { "action": "shell", "resource": "kubectl get *", "effect": "allow" },
