@@ -3433,6 +3433,7 @@ NAME is a case-insensitive regexp matched against model display names."
     :bind (("C-x a a" . my/agent-shell)
            ("C-x a w" . agent-shell-new-worktree-shell)
            ("C-x a r" . agent-shell-send-region-to)
+           ("C-x a s" . agent-shell-switch-buffer)
            :map agent-shell-mode-map
            ;; RET newline, C-c RET submit. Not C-c C-c: getting used to submitting
            ;; prompts with it here risks an accidental C-c C-c quitting an agent
@@ -3484,28 +3485,6 @@ NAME is a case-insensitive regexp matched against model display names."
          "ai-gateway-openai/gpt-6.2-sol"
        "deepseek/deepseek-flash"))
     )
-#+end_src
-
-*** Agent Shell HQ
-
-An add-on to ~agent-shell~ that provides a peek interface for managing
-multiple ~agent-shell~ sessions, organised by project.
-
-#+begin_src emacs-lisp
-  (use-package persp-mode
-    ;; Install and turn on persp-mode for agent-shell-hq-toggle
-    :delight
-    :config
-    (persp-mode 1))
-
-  (use-package agent-shell-hq
-    :vc (:url "https://github.com/SreenivasVRao/agent-shell-hq"
-        :rev :newest)
-    :commands (agent-shell-hq-peek agent-shell-hq-label agent-shell-hq-toggle agent-shell-hq-toggle-jump-to-sidebar)
-    :bind (("C-x a p" . agent-shell-hq-peek)
-           ("C-x a s" . agent-shell-hq-toggle-jump-to-sidebar))
-    :custom
-    (agent-shell-hq-peek-position 'right))
 #+end_src
 
 ** gptel
