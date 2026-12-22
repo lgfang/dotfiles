@@ -44,7 +44,6 @@
 - [[#fonts][Fonts]]
 - [[#colour-themes][Colour themes]]
   - [[#themes][Themes]]
-  - [[#my-tweaks][My tweaks]]
 - [[#files-and-directories][Files and directories]]
   - [[#auto-revert-buffer][Auto revert-buffer]]
   - [[#backup-files][Backup files]]
@@ -1079,44 +1078,6 @@ switch themes, move the ~:disabled t~ and ~:if ...~ directives around.
     :demand t
     :config
     (load-theme 'tokyo-night t))
-
-#+end_src
-
-** My tweaks
-
-This theme provides only my color tweaks. It is not intended for standalone use;
-enable it alongside another theme or themes.
-
-It does two things:
-
-- Removes the background and foreground highlighting from flymake warnings, so
-  that only the underline (and similar decorations) are used to indicate
-  warnings. The default colored backgrounds are too distracting for my taste.
-- Removes the background colors from Magit diff faces. Some themes (e.g.
-  solarized) set loud background colors on diff hunks that I find visually
-  noisy; clearing them lets the foreground colors carry the diff semantics.
-
-#+begin_src emacs-lisp
-  (deftheme my/color-theme-tweaks
-    "My custom face tweaks.")
-
-  (custom-theme-set-faces
-   'my/color-theme-tweaks
-   ;; No special background/foreground for flymake warnings. Use underline etc. to
-   ;; indicate flymake warnings.
-   '(flymake-warning ((t (:background unspecified :foreground unspecified))))
-   ;; No special background for magit diff faces
-   '(magit-diff-hunk-heading ((t (:background unspecified))))
-   '(magit-diff-context ((t (:background unspecified))))
-   '(magit-diff-context-highlight ((t (:background unspecified))))
-   '(magit-diff-removed ((t (:background unspecified))))
-   '(magit-diff-removed-highlight ((t (:background unspecified))))
-   '(magit-diff-added ((t (:background unspecified))))
-   '(magit-diff-added-highlight ((t (:background unspecified)))))
-
-  (provide-theme 'my/color-theme-tweaks)
-
-  (enable-theme 'my/color-theme-tweaks)
 #+end_src
 
 * Files and directories
