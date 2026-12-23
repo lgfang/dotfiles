@@ -1320,7 +1320,7 @@ corresponding sections.
          (buffer-string)))`
 #+end_src
 
-*** TODO/ASK notes
+*** TODO/Question notes
 
 Snippets for annotating files with notes for AI agents.
 
@@ -1332,9 +1332,10 @@ control over the template string.
 
 #+begin_src emacs-lisp
   (with-eval-after-load 'yasnippet
-    (yas-define-snippets 'text-mode
-      '(("todo" "[TODO: $1]" "TODO note")
-        ("ask"  "[ASK: $1]"  "ASK note"))))
+    (dolist (mode '(text-mode agent-shell-mode))
+      (yas-define-snippets mode
+        '(("todo" "[TODO: $1]" "TODO note")
+          ("q"    "[Q: $1]"    "Question note")))))
 #+end_src
 
 ** Find and replace in multiple files
@@ -1690,12 +1691,10 @@ position, making the new location immediately obvious.
     :ensure nil                           ; Feature, not package
     :preface
     (defun my/highlight-keywords ()
-      ;; Keywords cover the semantic range: FIXME (broken), TODO (pending),
-      ;; NOTE (info), ASK (question for AI agents), lgfang (personal
-      ;; annotations).
+      ;; Require a colon for note labels, but not for the personal marker.
       (font-lock-add-keywords
        nil
-       '(("\\<\\(lgfang\\|TODO\\|FIXME\\|NOTE\\|ASK\\)\\>"
+       '(("\\<\\(?:lgfang\\>\\|\\(?:TODO\\|FIXME\\|NOTE\\|Q\\):\\)"
           . (0 font-lock-warning-face t)))))
     :hook
     (font-lock-mode . my/highlight-keywords)
