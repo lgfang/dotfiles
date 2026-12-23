@@ -3498,7 +3498,7 @@ Prerequisites:
   (use-package gptel
     :defines gptel-mode-map
     :commands (gptel-make-gh-copilot gptel-make-deepseek gptel-make-openai auth-source-search)
-    :bind (("<f7>" . (lambda () (interactive) (switch-to-buffer (gptel "*gptel chat*"))))
+    :bind (("<f7>" . (lambda () (interactive) (switch-to-buffer (gptel "*scratch*"))))
            :map gptel-mode-map
            ;; C-c RET jumps to buffer end first, so all text is included in the prompt.
            ("C-c RET" . (lambda () (interactive) (goto-char (point-max)) (gptel-send))))
