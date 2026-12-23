@@ -3498,7 +3498,7 @@ Prerequisites:
   (use-package gptel
     :defines gptel-mode-map
     :commands (gptel-make-gh-copilot gptel-make-deepseek gptel-make-openai auth-source-search)
-    :bind (("<f7>" . (lambda () (interactive) (switch-to-buffer (gptel "*scratch*"))))
+    :bind (("<f7>" . my/gptel-open-chat)
            :map gptel-mode-map
            ;; C-c RET jumps to buffer end first, so all text is included in the prompt.
            ("C-c RET" . (lambda () (interactive) (goto-char (point-max)) (gptel-send))))
@@ -3512,6 +3512,22 @@ Prerequisites:
     (gptel-include-reasoning nil)
 
     :preface
+    (defun my/gptel-open-chat ()
+      "Open the gptel scratch buffer and append any selection without sending."
+      (interactive)
+      (let ((text (when (use-region-p)
+                    (buffer-substring-no-properties (region-beginning) (region-end)))))
+        (when text (deactivate-mark))
+        (switch-to-buffer (gptel "*scratch*"))
+        (goto-char (point-max))
+        (when text
+          (unless (or (bolp)
+                      (string-prefix-p "\n" text)
+                      (equal (buffer-substring-no-properties (line-beginning-position) (point))
+                             (gptel-prompt-prefix-string)))
+            (insert "\n"))
+          (insert text))))
+
     (defun my/gptel-get-key (host login)
       "Return a lambda that fetches the API key for HOST and LOGIN from auth-source.
 
